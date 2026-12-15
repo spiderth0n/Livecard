@@ -1,0 +1,12 @@
+{
+  "username": "octocat",
+  "template": "README.tpl.md",
+  "output": "README.md",
+  "cards_dir": "cards",
+  "feed": "",
+  "max_repos": 5,
+  "max_activity": 5,
+  "max_posts": 5,
+  "data_file": ".livecard/data.json",
+  "theme": "auto"
+}

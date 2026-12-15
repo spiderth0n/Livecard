@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0969da" />
+  <title>Livecard</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar">
+    <h1>Livecard</h1>
+    <span id="status" class="status" role="status" aria-live="polite">Loading…</span>
+    <button id="install" class="btn ghost" hidden>Install</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="View">
+    <button role="tab" id="tab-edit" aria-selected="true" aria-controls="pane-edit">Edit</button>
+    <button role="tab" id="tab-preview" aria-selected="false" aria-controls="pane-preview">Preview</button>
+  </nav>
+
+  <main class="panes">
+    <section id="pane-edit" class="pane" role="tabpanel" aria-labelledby="tab-edit">
+      <label for="editor" class="sr">README template</label>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <p class="hint">
+        Placeholders: <code>{{name}}</code> <code>{{bio}}</code> <code>{{stars}}</code>
+        <code>{{stats_card}}</code> <code>{{top_repos}}</code> <code>{{recent_activity}}</code>
+        <code>{{latest_posts}}</code> <code>{{#each repos}}…{{/each}}</code>
+      </p>
+      <div class="actions">
+        <button id="save" class="btn primary">Save template</button>
+        <button id="refresh" class="btn">Refresh stats</button>
+      </div>
+    </section>
+    <section id="pane-preview" class="pane" role="tabpanel" aria-labelledby="tab-preview" hidden>
+      <article id="preview" class="markdown-body"></article>
+    </section>
+  </main>
+
+  <script src="app.js"><\/script>
+</body>
+</html>

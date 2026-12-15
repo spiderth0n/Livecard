@@ -1,0 +1,48 @@
+# Copy this file to .github/workflows/livecard.yml in your <username>/<username> profile repo.
+name: Livecard
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily at 03:17 UTC
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [README.tpl.md, livecard.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: livecard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Livecard
+        run: pip install "livecard @ git+https://github.com/spiderth0n/Livecard.git@main"
+
+      - name: Render README and SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LIVECARD_USERNAME: ${{ github.repository_owner }}
+        run: livecard render
+
+      - name: Commit changes
+        run: |
+          git config user.name "livecard[bot]"
+          git config user.email "livecard-bot@users.noreply.github.com"
+          git add README.md cards
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: refresh profile README"
+            git push
+          fi

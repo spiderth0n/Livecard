@@ -1,0 +1,76 @@
+{
+  "username": "octocat",
+  "name": "octocat",
+  "bio": "Building things in public.",
+  "avatar_url": "",
+  "html_url": "https://github.com/octocat",
+  "followers": 128,
+  "following": 12,
+  "public_repos": 24,
+  "stars": 342,
+  "forks": 57,
+  "languages": [
+    {
+      "name": "Python",
+      "percent": 46.0,
+      "color": "#3572A5",
+      "size": 460
+    },
+    {
+      "name": "TypeScript",
+      "percent": 28.0,
+      "color": "#3178c6",
+      "size": 280
+    },
+    {
+      "name": "Go",
+      "percent": 14.0,
+      "color": "#00ADD8",
+      "size": 140
+    },
+    {
+      "name": "Shell",
+      "percent": 12.0,
+      "color": "#89e051",
+      "size": 120
+    }
+  ],
+  "repos": [
+    {
+      "name": "awesome-project",
+      "url": "https://github.com/octocat/awesome-project",
+      "description": "A sample project.",
+      "stars": 210,
+      "forks": 30,
+      "language": "Python"
+    },
+    {
+      "name": "dotfiles",
+      "url": "https://github.com/octocat/dotfiles",
+      "description": "My setup.",
+      "stars": 40,
+      "forks": 5,
+      "language": "Shell"
+    }
+  ],
+  "activity": [
+    {
+      "type": "PushEvent",
+      "text": "Pushed 3 commits to",
+      "repo": "octocat/awesome-project",
+      "url": "https://github.com/octocat/awesome-project",
+      "date": "2026-01-01",
+      "line": "Pushed 3 commits to [octocat/awesome-project](https://github.com/octocat/awesome-project)"
+    }
+  ],
+  "posts": [
+    {
+      "title": "Hello, world",
+      "url": "https://example.com/hello",
+      "date": "2026-01-01",
+      "summary": "A first post."
+    }
+  ],
+  "updated_at": "2026-01-01",
+  "warnings": []
+}

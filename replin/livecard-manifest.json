@@ -1,0 +1,96 @@
+{
+  "name": "livecard",
+  "version": "0.1.0",
+  "description": "Self-updating GitHub profile README generator: render, preview, set template, refresh stats.",
+  "transport": "stdio",
+  "command": "livecard",
+  "args": [
+    "mcp"
+  ],
+  "env": {
+    "LIVECARD_HOME": "."
+  },
+  "tools": [
+    {
+      "name": "render_readme",
+      "description": "Fetch live GitHub stats (and RSS posts), render README.md and SVG cards from the template, and write them to the project.",
+      "parameters": [
+        {
+          "name": "username",
+          "type": "string",
+          "description": "GitHub username (defaults to livecard.json).",
+          "required": false
+        },
+        {
+          "name": "offline",
+          "type": "boolean",
+          "description": "Use cached stats, no network.",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "write",
+          "type": "boolean",
+          "description": "Write files (false = dry run).",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "preview",
+      "description": "Render the README (optionally from an unsaved template) without writing files.",
+      "parameters": [
+        {
+          "name": "template",
+          "type": "string",
+          "description": "Template text to try out.",
+          "required": false
+        },
+        {
+          "name": "include_cards",
+          "type": "boolean",
+          "description": "Also return the SVG card sources.",
+          "required": false,
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "set_template",
+      "description": "Replace the README template with new text or a project file; reports unknown placeholders.",
+      "parameters": [
+        {
+          "name": "template",
+          "type": "string",
+          "description": "Template text.",
+          "required": false
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "description": "Project-relative template file.",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "refresh_stats",
+      "description": "Fetch live GitHub stats and RSS posts into the local cache.",
+      "parameters": [
+        {
+          "name": "username",
+          "type": "string",
+          "description": "GitHub username (defaults to livecard.json).",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "permissions": [
+    "network",
+    "filesystem"
+  ],
+  "models": [],
+  "size_mb": 1
+}
