@@ -78,6 +78,10 @@ def call(name, args=None):
 
 def test_mcp_tools_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setenv("LIVECARD_HOME", str(tmp_path))
+    # CI sets these; the default username must still fall back to the sample "octocat".
+    monkeypatch.delenv("LIVECARD_USERNAME", raising=False)
+    monkeypatch.delenv("GITHUB_REPOSITORY_OWNER", raising=False)
+    monkeypatch.delenv("GITHUB_ACTOR", raising=False)
     monkeypatch.setattr(net, "http_get", fake_get())
     err, out = call("set_template", {"template": "{{name}}: {{stars}} stars {{zzz}}"})
     assert not err and out["unknown_placeholders"] == ["zzz"]
